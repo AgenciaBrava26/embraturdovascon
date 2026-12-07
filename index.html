@@ -4,36 +4,245 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vascon × Embratur · O Brasil em 6 idiomas · Agência Brava</title>
-<meta name="description" content="O Brasil em 6 idiomas: o Vascon, o poliglota do Rio, convida o mundo a conhecer o Brasil. Proposta da Agência Brava para a Embratur.">
+<meta name="description" content="O Vascon, o poliglota do Rio, convida o mundo a conhecer o Brasil, na língua de cada um. Proposta da Agência Brava para a Embratur.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#00003A">
+<meta name="theme-color" content="#FFF3DC">
 <meta property="og:title" content="Vascon × Embratur · O Brasil em 6 idiomas">
 <meta property="og:description" content="O poliglota do Rio convida o mundo a conhecer o Brasil, na língua de cada um.">
-<meta property="og:image" content="https://embraturdovascon.agbrava.com/praia-gringo.webp">
+<meta property="og:image" content="https://embraturdovascon.agbrava.com/praia-orla.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-#juntos .mini-num span{background:#fff;border:2px solid var(--swan);color:var(--eel)}#juntos .mini-num b{color:var(--navy)}@media(max-width:860px){#juntos .foto{max-width:240px!important;margin:0 auto}}
-.frase-grande{font-size:clamp(22px,2.6vw,30px)!important}
-.idiomas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.idiomas span{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 14px;font-weight:800;font-size:14px;color:#fff}
-.marca .nome{font-weight:900}
+:root{
+  --areia:#FFF3DC;--areia2:#FBE6C2;--tinta:#10213A;--verde:#00A651;--verde-esc:#007A3D;--amarelo:#FFC72C;
+  --azul:#1F4FD8;--azul-esc:#0B2A7A;--coral:#FF5A4E;--rosa:#FF8FB1;--mar:#18B5C9;
+  --h:'Bricolage Grotesque',system-ui,sans-serif;--t:'DM Sans',system-ui,sans-serif;--mao:'Caveat',cursive;
+  --onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34' viewBox='0 0 120 34'%3E%3Cpath d='M0 17 C15 3 45 3 60 17 S105 31 120 17' fill='none' stroke='%2310213A' stroke-width='9'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--t);background:var(--areia);color:var(--tinta);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,90vw);margin:0 auto}
+h1,h2,h3{font-family:var(--h);line-height:1;letter-spacing:-.03em}
+h2{font-size:clamp(36px,5vw,68px);font-weight:800;max-width:900px;margin-bottom:18px}
+h3{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.mao{font-family:var(--mao);font-weight:700;letter-spacing:0}
+.kicker{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;padding:6px 12px;border-radius:99px;background:var(--tinta);color:var(--areia)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:680px;opacity:.82}
+section{padding:clamp(72px,9vw,120px) 0;position:relative}
+.onda{height:34px;background:var(--onda) repeat-x;background-size:120px 34px}
+.onda.branca{filter:invert(1)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none;padding:15px 24px;border-radius:99px;border:2.5px solid var(--tinta);background:var(--tinta);color:var(--areia);transition:transform .2s,box-shadow .2s;box-shadow:4px 4px 0 var(--amarelo);cursor:pointer;font-family:var(--t)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--amarelo)}
+.btn.claro{background:transparent;color:var(--tinta);box-shadow:none}
+.btn.claro:hover{background:var(--tinta);color:var(--areia)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+nav.sol{background:rgba(255,243,220,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(16,33,58,.1)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:var(--h);font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo .bola{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--verde) 0 25%,var(--amarelo) 0 50%,var(--azul) 0 75%,var(--coral) 0)}
+.menu{display:flex;gap:26px;align-items:center}
+.menu a{text-decoration:none;font-weight:700;font-size:15px}
+.menu .btn{padding:10px 18px;font-size:14px}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+.burger i{display:block;height:3px;background:var(--tinta);margin:6px 6px;border-radius:2px}
+
+/* hero */
+.hero{padding:120px 0 60px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.colab{font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.colab b{background:var(--verde);color:#fff;padding:5px 12px;border-radius:99px}
+.colab b+span{opacity:.5}
+.colab b.az{background:var(--azul)}
+.hero h1{font-size:clamp(54px,8.4vw,124px);font-weight:800}
+.hero h1 .giro{display:block;color:var(--verde);min-height:1.05em}
+.hero h1 .giro .cursor{display:inline-block;width:.08em;height:.8em;background:currentColor;margin-left:.05em;vertical-align:-.05em;animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.hero .lead{margin:22px 0 30px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.numeros{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+.numeros div{font-weight:500;font-size:14px;line-height:1.2}
+.numeros b{display:block;font-family:var(--h);font-size:38px;font-weight:800;letter-spacing:-.03em}
+.numeros div:nth-child(1) b{color:var(--azul)}.numeros div:nth-child(2) b{color:var(--coral)}.numeros div:nth-child(3) b{color:var(--verde)}
+.foto-hero{position:relative;justify-self:center;width:min(440px,100%)}
+.blob{aspect-ratio:4/5;border-radius:58% 42% 46% 54% / 44% 52% 48% 56%;overflow:hidden;border:4px solid var(--tinta);box-shadow:14px 14px 0 var(--amarelo);animation:respira 9s ease-in-out infinite}
+.blob img{width:100%;height:100%;object-fit:cover}
+@keyframes respira{50%{border-radius:46% 54% 58% 42% / 54% 44% 56% 46%}}
+.carimbo{position:absolute;font-family:var(--h);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.08em;border:3px solid currentColor;border-radius:12px;padding:8px 12px;background:var(--areia);transform:rotate(var(--r,-8deg));line-height:1.1;text-align:center;animation:flutua 5s ease-in-out infinite}
+.carimbo small{display:block;font-size:10px;opacity:.75;letter-spacing:.12em}
+.carimbo.c1{top:4%;left:-10%;color:var(--azul);--r:-10deg}
+.carimbo.c2{top:30%;right:-12%;color:var(--coral);--r:9deg;animation-delay:-1.2s}
+.carimbo.c3{bottom:14%;left:-14%;color:var(--verde);--r:6deg;animation-delay:-2.4s}
+.carimbo.c4{bottom:-2%;right:-4%;color:var(--azul-esc);--r:-6deg;animation-delay:-3.6s;border-radius:50%;width:96px;height:96px;display:grid;place-items:center}
+@keyframes flutua{50%{transform:rotate(var(--r)) translateY(-8px)}}
+.nota-mao{position:absolute;top:-34px;right:6%;font-family:var(--mao);font-size:30px;color:var(--coral);transform:rotate(-6deg)}
+
+/* faixa */
+.faixa{background:var(--tinta);color:var(--areia);overflow:hidden;padding:18px 0;border-block:4px solid var(--tinta)}
+.trilho{display:flex;gap:0;width:max-content;animation:corre 36s linear infinite}
+.trilho span{font-family:var(--h);font-weight:800;font-size:28px;padding:0 26px;white-space:nowrap}
+.trilho span:nth-child(4n+1){color:var(--amarelo)}.trilho span:nth-child(4n+2){color:var(--mar)}.trilho span:nth-child(4n+3){color:var(--rosa)}.trilho span:nth-child(4n){color:#7BE3A7}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* porque */
+#porque{background:var(--azul);color:#fff}
+#porque .kicker{background:var(--amarelo);color:var(--tinta)}
+#porque h2 em{font-style:normal;color:var(--amarelo)}
+.dado{display:flex;align-items:center;gap:22px;margin:34px 0 46px;flex-wrap:wrap}
+.dado b{font-family:var(--h);font-size:clamp(64px,9vw,120px);font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--amarelo)}
+.dado p{max-width:420px;font-size:18px}
+.dado small{display:block;opacity:.65;font-size:12px;margin-top:6px}
+.postais{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.postal{background:var(--areia);color:var(--tinta);border-radius:6px;padding:22px 20px 20px;position:relative;box-shadow:0 14px 28px rgba(0,0,0,.18);transform:rotate(var(--r,0deg));transition:transform .3s}
+.postal:hover{transform:rotate(0) translateY(-6px)}
+.postal:nth-child(1){--r:-2deg}.postal:nth-child(2){--r:1.5deg}.postal:nth-child(3){--r:-1deg}.postal:nth-child(4){--r:2deg}
+.postal .selo{position:absolute;top:14px;right:14px;width:46px;height:54px;border:2px dashed currentColor;border-radius:4px;display:grid;place-items:center;font-size:24px}
+.postal .selo.v{color:var(--verde)}.postal .selo.a{color:var(--coral)}.postal .selo.z{color:var(--azul)}.postal .selo.m{color:var(--amarelo)}
+.postal h3{margin:50px 0 8px;max-width:80%}
+.postal p{font-size:15px;opacity:.8}
+
+/* juntos */
+#juntos .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.reel{position:relative;display:block;max-width:360px;justify-self:center;border:4px solid var(--tinta);border-radius:28px;overflow:hidden;box-shadow:12px 12px 0 var(--verde);transform:rotate(-2deg);transition:transform .3s}
+.reel:hover{transform:rotate(0)}
+.reel img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.reel .play{position:absolute;inset:0;display:grid;place-items:center}
+.reel .play i{width:78px;height:78px;border-radius:50%;background:var(--amarelo);border:3px solid var(--tinta);display:grid;place-items:center;font-style:normal;font-size:28px;padding-left:5px}
+.reel .tag{position:absolute;left:14px;top:14px;background:var(--areia);border:2px solid var(--tinta);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px}
+.metricas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 28px}
+.metricas span{border:2.5px solid var(--tinta);border-radius:14px;padding:10px 16px;font-weight:500;background:#fff}
+.metricas b{font-family:var(--h);font-size:22px;font-weight:800;margin-right:4px}
+.citacao{font-family:var(--mao);font-size:34px;color:var(--coral);line-height:1.1;margin-bottom:10px}
+
+/* ideias */
+#ideias{background:var(--areia2)}
+.ideias{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:40px}
+.ideia{background:#fff;border:3px solid var(--tinta);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:150px 1fr;box-shadow:8px 8px 0 var(--tinta);transition:transform .25s,box-shadow .25s}
+.ideia:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--tinta)}
+.ideia .lado{display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:#fff;font-family:var(--h);font-weight:800}
+.ideia .lado span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.ideia .lado b{font-size:58px;line-height:1}
+.ideia:nth-child(1) .lado{background:var(--verde)}.ideia:nth-child(2) .lado{background:var(--coral)}.ideia:nth-child(3) .lado{background:var(--azul)}.ideia:nth-child(4) .lado{background:var(--amarelo);color:var(--tinta)}
+.ideia .corpo{padding:24px 24px 22px}
+.ideia .corpo p{font-size:15.5px;opacity:.82}
+.ideia .fala{font-family:var(--mao);font-size:26px;color:var(--azul-esc);margin-top:12px;line-height:1.1}
+.obs{margin-top:28px;font-weight:500}
+.obs a{font-weight:700}
+
+/* quiz */
+#quiz{background:var(--verde);color:#fff;text-align:center}
+#quiz .kicker{background:var(--amarelo);color:var(--tinta)}
+#quiz h2{margin:0 auto 34px}
+.quiz{max-width:640px;margin:0 auto;background:var(--areia);color:var(--tinta);border:4px solid var(--tinta);border-radius:30px;padding:32px;text-align:left;box-shadow:12px 12px 0 var(--tinta)}
+.quiz .topo{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:16px;opacity:.7}
+.quiz .frase{font-family:var(--h);font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.15;margin-bottom:22px;min-height:2.3em}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ops button{font-family:var(--t);font-weight:700;font-size:16px;padding:14px 10px;border-radius:16px;border:2.5px solid var(--tinta);background:#fff;cursor:pointer;transition:transform .15s}
+.ops button:hover:not(:disabled){transform:translateY(-3px)}
+.ops button.certo{background:var(--verde);color:#fff}
+.ops button.errado{background:var(--coral);color:#fff}
+.res{display:none;text-align:center}
+.res.on{display:block}
+.res .placar{font-family:var(--h);font-weight:800;font-size:54px;color:var(--verde)}
+.res p{margin:6px 0 20px}
+
+/* formatos */
+.bilhetes{display:grid;gap:24px;margin-top:40px}
+.bilhete{display:grid;grid-template-columns:1fr 230px;background:#fff;border:3px solid var(--tinta);border-radius:22px;overflow:hidden;position:relative}
+.bilhete .info{padding:26px 30px}
+.bilhete .rota{display:flex;align-items:center;gap:14px;font-family:var(--h);font-weight:800;font-size:15px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:10px}
+.bilhete .rota i{flex:0 0 60px;height:2px;background:repeating-linear-gradient(90deg,var(--tinta) 0 6px,transparent 6px 12px)}
+.bilhete ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.bilhete li{font-weight:500;font-size:15px}
+.bilhete li:before{content:"✦ ";color:var(--coral)}
+.bilhete .canhoto{border-left:3px dashed var(--tinta);padding:26px 22px;display:flex;flex-direction:column;justify-content:center;gap:4px;font-weight:700}
+.bilhete .canhoto small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.bilhete .canhoto b{font-family:var(--h);font-size:26px;font-weight:800;line-height:1.05}
+.bilhete:before,.bilhete:after{content:"";position:absolute;right:218px;width:26px;height:26px;border-radius:50%;background:var(--areia);border:3px solid var(--tinta)}
+.bilhete:before{top:-15px}.bilhete:after{bottom:-15px}
+.bilhete.destaque{background:var(--tinta);color:var(--areia)}
+.bilhete.destaque .canhoto{border-color:var(--areia);background:var(--amarelo);color:var(--tinta)}
+.bilhete.destaque li:before{color:var(--amarelo)}
+.bilhete.destaque .rota i{background:repeating-linear-gradient(90deg,var(--areia) 0 6px,transparent 6px 12px)}
+.miudo{font-size:13px;opacity:.65;margin-top:22px}
+
+/* contato */
+#contato{background:var(--tinta);color:var(--areia);padding-bottom:60px}
+#contato .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+#contato .kicker{background:var(--verde);color:#fff}
+#contato h2 em{font-style:normal;color:var(--amarelo)}
+.passos{list-style:none;counter-reset:p;margin:24px 0 30px}
+.passos li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;font-size:17px}
+.passos li:before{content:counter(p);flex:0 0 34px;height:34px;border-radius:50%;background:var(--amarelo);color:var(--tinta);display:grid;place-items:center;font-family:var(--h);font-weight:800}
+.contato{border-top:1px solid rgba(255,243,220,.2);padding-top:20px;line-height:1.9}
+.contato a{color:var(--amarelo)}
+.fotos-contato{position:relative;height:460px}
+.fotos-contato img{position:absolute;border:6px solid var(--areia);border-radius:6px;box-shadow:0 18px 36px rgba(0,0,0,.35);object-fit:cover}
+.fotos-contato img:nth-child(1){width:58%;height:78%;left:0;top:0;transform:rotate(-5deg)}
+.fotos-contato img:nth-child(2){width:56%;height:62%;right:0;bottom:0;transform:rotate(4deg)}
+footer{background:var(--tinta);color:rgba(255,243,220,.6);font-size:13px;padding:0 0 30px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,243,220,.12);padding-top:24px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media(max-width:980px){
+  .postais{grid-template-columns:repeat(2,1fr)}
+  .ideias{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .menu{position:fixed;top:70px;left:0;right:0;background:var(--areia);flex-direction:column;padding:24px;gap:18px;display:none;box-shadow:0 10px 20px rgba(0,0,0,.1)}
+  nav.aberto .menu{display:flex}
+  nav.aberto{background:var(--areia)}
+  .burger{display:block}
+  .hero{padding-top:96px}
+  .hero .wrap,#juntos .wrap,#contato .wrap{grid-template-columns:1fr;gap:40px}
+  .foto-hero{width:min(300px,78vw)}
+  .carimbo{font-size:11px;padding:6px 9px}
+  .carimbo.c1{left:-8%}.carimbo.c2{right:-10%}.carimbo.c3{left:-10%}.carimbo.c4{width:78px;height:78px;right:-6%}
+  .fotos-contato{height:340px}
+  .reel{max-width:260px}
+  .bilhete{grid-template-columns:1fr}
+  .bilhete .canhoto{border-left:0;border-top:3px dashed var(--tinta);flex-direction:row;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .bilhete.destaque .canhoto{border-color:var(--tinta)}
+  .bilhete:before,.bilhete:after{display:none}
+}
+@media(max-width:560px){
+  .postais{grid-template-columns:1fr}
+  .postal{--r:0deg!important}
+  .postais{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 2px 18px;margin:0 -5vw;padding-inline:5vw}
+  .postal{flex:0 0 78%;scroll-snap-align:start}
+  .postal h3{margin-top:44px}
+  .ideia{grid-template-columns:1fr}
+  .ideia .lado{flex-direction:row;align-items:center;padding:14px 20px}
+  .ideia .lado b{font-size:34px}
+  .ops{grid-template-columns:1fr}
+  .quiz{padding:22px}
+  .numeros{gap:18px}.numeros b{font-size:30px}
+  .dado{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<nav class="top" id="nav">
+<nav id="nav">
   <div class="wrap">
-    <a class="marca" href="#topo"><span class="nome">Vascon</span><span class="x">×</span><span class="nome">Embratur</span></a>
+    <a class="logo" href="#topo"><span class="bola"></span>Vascon × Embratur</a>
     <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
     <div class="menu" id="menu">
       <a href="#porque">Por que o Vascon</a>
       <a href="#ideias">As ideias</a>
       <a href="#quiz">Teste</a>
       <a href="#formatos">Formatos</a>
-      <a class="btn verde" href="#contato">Bora conversar</a>
+      <a class="btn" href="#contato">Bora conversar</a>
     </div>
   </div>
 </nav>
@@ -41,92 +250,101 @@
 <header class="hero" id="topo">
   <div class="wrap">
     <div>
-      <img class="logo-capa" src="brava-logo-branco.png" alt="Brava">
-      <div class="colab"><span class="vascon">Vascon</span><span class="xis">×</span><span class="vascon">Embratur</span></div>
-      <h1>O Brasil em <span class="fala">6 idiomas.</span></h1>
-      <p class="lead">O Vascon, o poliglota do Rio, conversa com turistas do mundo inteiro, na língua de cada um. Em 2027, ele pode ser a voz que convida o mundo a conhecer o Brasil.</p>
+      <div class="colab"><b>Vascon</b><span>×</span><b class="az">Embratur</b></div>
+      <h1>O Brasil em 6 idiomas. <span class="giro" id="giro" aria-label="Bem-vindo em vários idiomas">Welcome!</span></h1>
+      <p class="lead">O Vascon, o poliglota do Rio, conversa com turistas do mundo inteiro na língua de cada um. Em 2027, ele pode ser a voz que convida o mundo a conhecer o Brasil.</p>
       <div class="ctas">
-        <a class="btn branco" href="#ideias">Ver as ideias</a>
-        <a class="btn contorno" href="#formatos">Formatos</a>
+        <a class="btn" href="#ideias">Ver as ideias →</a>
+        <a class="btn claro" href="#juntos">O que já fizemos</a>
       </div>
-      <div class="mini-num"><span><b>844 mil</b> seguidores</span><span><b>7,8 mi</b> views/mês</span><span><b>6</b> idiomas</span></div>
-      <p class="para" id="para"></p>
+      <div class="numeros">
+        <div><b>844 mil</b>seguidores</div>
+        <div><b>7,8 mi</b>views no último mês</div>
+        <div><b>6</b>idiomas</div>
+      </div>
     </div>
     <div class="foto-hero">
-      <div class="ofensiva" style="color:var(--navy)">🇧🇷<span>Brasil<small>6 idiomas</small></span></div>
-      <div class="moldura"><img src="vascon-rua.webp" alt="Vascon na rua estendendo a mão para a câmera"></div>
-      <span class="bolha b1">Welcome to Brazil!</span>
-      <span class="bolha b2">¡Bienvenidos!</span>
-      <span class="bolha b3">Willkommen!</span>
-      <span class="bolha b4">Benvenuti in Brasile!</span>
+      <span class="nota-mao">bem-vindo!</span>
+      <div class="blob"><img src="vascon-rua.webp" alt="Vascon na rua estendendo a mão para a câmera"></div>
+      <span class="carimbo c1">Welcome<small>English</small></span>
+      <span class="carimbo c2">Bienvenue<small>Français</small></span>
+      <span class="carimbo c3">Willkommen<small>Deutsch</small></span>
+      <span class="carimbo c4">Rio<small>Brasil</small></span>
     </div>
   </div>
 </header>
 
+<div class="onda" aria-hidden="true"></div>
 <div class="faixa" aria-hidden="true">
   <div class="trilho">
-    <span>Hello</span><span>Hola</span><span>Bonjour</span><span>Hallo</span><span>Ciao</span><span>Olá</span><span>Visit Brazil</span>
-    <span>Hello</span><span>Hola</span><span>Bonjour</span><span>Hallo</span><span>Ciao</span><span>Olá</span><span>Visit Brazil</span>
+    <span>Bem-vindo</span><span>Welcome</span><span>Bienvenidos</span><span>Bienvenue</span><span>Willkommen</span><span>Benvenuti</span><span>Visit Brasil</span>
+    <span>Bem-vindo</span><span>Welcome</span><span>Bienvenidos</span><span>Bienvenue</span><span>Willkommen</span><span>Benvenuti</span><span>Visit Brasil</span>
   </div>
 </div>
 
-<section class="fundo-navy" id="porque">
+<section id="porque">
   <div class="wrap">
-    <p class="selo">Por que o Vascon</p>
-    <h2>A Embratur leva o Brasil para o mundo. O Vascon já conversa com o mundo, <span class="mark">na língua de cada um.</span></h2>
-    <p class="lead" style="margin-bottom:34px">Ele fala português, inglês, espanhol, francês, alemão e italiano, e o conteúdo dele já é a ponte entre o Brasil e o gringo.</p>
-    <div class="grid g4 deslize">
-      <div class="card reveal"><div class="ico">🗣️</div><h3>Fala a língua do turista</h3><p>Seis idiomas, na rua e na praia. O gringo é recebido na língua dele, e o Brasil aparece como casa.</p></div>
-      <div class="card reveal d1"><div class="ico">🏖️</div><h3>A ponte com o gringo</h3><p>Entrevistar turistas pelo Rio é o formato que já é a marca dele: espontâneo, divertido e muito compartilhado.</p></div>
-      <div class="card reveal d2"><div class="ico">📈</div><h3>Alcance de verdade</h3><p>844 mil seguidores no Instagram e no TikTok, com 7,8 milhões de views no último mês. 7 em cada 10 seguidores têm de 25 a 44 anos.</p></div>
-      <div class="card reveal d3"><div class="ico">🤝</div><h3>Experiência com marca e governo</h3><p>A Embratur já está no histórico de parcerias do Vascon, ao lado de marcas como Duolingo, Mercado Pago e MRV.</p></div>
+    <span class="kicker">Por que o Vascon</span>
+    <h2>A Embratur leva o Brasil para o mundo. O Vascon já conversa com o mundo, <em>na língua de cada um.</em></h2>
+    <div class="dado rv"><b>9,3 mi</b><p>de turistas internacionais em 2025, o maior crescimento do planeta. O mundo está olhando para o Brasil, e o Vascon fala com ele.<small>Fonte: Embratur, Revista Tendências 2026</small></p></div>
+    <div class="postais">
+      <div class="postal rv"><span class="selo v">🗣️</span><h3>Fala a língua do turista</h3><p>Português, inglês, espanhol, francês, alemão e italiano, na rua e na praia. O gringo é recebido na língua dele.</p></div>
+      <div class="postal rv d1"><span class="selo a">🏖️</span><h3>O gringo é a pauta</h3><p>Entrevistar turistas pelo Rio é o formato que já é a marca dele: espontâneo, divertido e muito compartilhado.</p></div>
+      <div class="postal rv d2"><span class="selo z">📈</span><h3>Alcance de verdade</h3><p>844 mil seguidores no Instagram e no TikTok. 7 em cada 10 têm de 25 a 44 anos.</p></div>
+      <div class="postal rv d3"><span class="selo m">🤝</span><h3>Já é parceiro</h3><p>A Embratur já está no histórico do Vascon, ao lado de marcas como Duolingo, Mercado Pago e MRV.</p></div>
     </div>
   </div>
 </section>
 
-<section class="fundo-polar" id="juntos">
-  <div class="wrap split rev">
-    <a class="foto reveal" href="https://www.instagram.com/vascon_on/reel/DRrnbehDkaM/" target="_blank" rel="noopener" style="position:relative;display:block;max-width:380px"><img src="reel-embratur.webp" alt="Vascon na praia, no reel feito com a Embratur" style="border-radius:24px;box-shadow:0 10px 0 var(--navy)"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:30px;color:var(--navy)">▶</span></a>
+<section id="juntos">
+  <div class="wrap">
+    <a class="reel rv" href="https://www.instagram.com/vascon_on/reel/DRrnbehDkaM/" target="_blank" rel="noopener">
+      <img src="reel-embratur.webp" alt="Vascon na praia, no reel feito com a Embratur">
+      <span class="tag">nov · 2025</span>
+      <span class="play"><i>▶</i></span>
+    </a>
     <div>
-      <p class="selo">O que já fizemos juntos</p>
-      <h2>Vascon × Embratur: <span class="mark">o recorde de gringos.</span></h2>
-      <p class="lead" style="margin-bottom:18px">Em novembro de 2025, num reel em parceria com a @embraturbrasil, o Vascon foi para a praia celebrar os mais de 8 milhões de turistas estrangeiros no Brasil, conversando com os gringos na língua de cada um.</p>
-      <div class="mini-num" style="margin:0 0 22px"><span><b>3,7 mil</b> curtidas</span><span><b>85</b> comentários</span><span><b>77</b> compartilhamentos</span></div>
-      <a class="btn verde" href="https://www.instagram.com/vascon_on/reel/DRrnbehDkaM/" target="_blank" rel="noopener">Ver o reel</a>
+      <span class="kicker">O que já fizemos juntos</span>
+      <p class="citacao">“Mais de 8 milhões de gringos nos visitando.”</p>
+      <h2>Vascon × Embratur: o recorde de gringos.</h2>
+      <p class="lead">Num reel em parceria com a @embraturbrasil, o Vascon foi para a praia celebrar o recorde de turistas estrangeiros no Brasil, conversando com cada gringo no idioma dele.</p>
+      <div class="metricas"><span><b>3,7 mil</b>curtidas</span><span><b>85</b>comentários</span><span><b>77</b>compartilhamentos</span></div>
+      <a class="btn" href="https://www.instagram.com/vascon_on/reel/DRrnbehDkaM/" target="_blank" rel="noopener">Ver o reel ↗</a>
     </div>
   </div>
 </section>
 
+<div class="onda" aria-hidden="true" style="background-color:var(--areia2)"></div>
 <section id="ideias">
   <div class="wrap">
-    <p class="selo">As ideias</p>
-    <h2>O Brasil contado por quem fala <span class="mark">a língua do visitante.</span></h2>
-    <p class="lead" style="margin-bottom:40px">Quatro frentes, que podem andar juntas ou separadas, ao longo de 2027.</p>
-    <div class="trilha deslize">
-      <div class="passo reveal"><div class="bola">🎤</div><p class="quando">Série</p><h3>Fala, gringo!</h3><p>Nas praias e pontos turísticos, o turista conta, no idioma dele, por que veio e o que mais amou no Brasil. Prova social para quem ainda não veio.</p><p class="fala">“Why Brazil? Me conta!”</p></div>
-      <div class="passo reveal d1"><div class="bola">🗺️</div><p class="quando">Destinos</p><h3>Brasil além do Rio</h3><p>O Vascon leva a câmera para outros destinos brasileiros e apresenta cada um em mais de um idioma, com dicas para quem vem de fora.</p><p class="fala">“Isso aqui é o Brasil que o gringo precisa ver.”</p></div>
-      <div class="passo reveal d2"><div class="bola">🧳</div><p class="quando">Lá fora</p><h3>Brasil na mala</h3><p>Em 2027, o Vascon faz intercâmbio em quatro países da Europa. Lá, ele convida os gringos a conhecer o Brasil, em inglês, francês, alemão e italiano.</p><p class="fala">“Já pensou em passar o verão no Brasil?”</p></div>
-      <div class="passo reveal d3"><div class="bola">🎉</div><p class="quando">Grandes momentos</p><h3>Guia do Gringo</h3><p>No Carnaval e no Réveillon, um guia rápido e bem-humorado para o turista estrangeiro aproveitar a festa, em vários idiomas.</p><p class="fala">“Carnaval for beginners!”</p></div>
+    <span class="kicker">As ideias para 2027</span>
+    <h2>O Brasil contado por quem fala a língua do visitante.</h2>
+    <p class="lead">Quatro frentes, que podem andar juntas ou separadas.</p>
+    <div class="ideias">
+      <article class="ideia rv"><div class="lado"><span>Série</span><b>01</b></div><div class="corpo"><h3>Fala, gringo!</h3><p>Nas praias e pontos turísticos, o turista conta no idioma dele por que veio e o que mais amou no Brasil. Prova social para quem ainda não veio.</p><p class="fala">“Why Brazil? Me conta!”</p></div></article>
+      <article class="ideia rv d1"><div class="lado"><span>Destinos</span><b>02</b></div><div class="corpo"><h3>Brasil além do Rio</h3><p>O Vascon leva a câmera para outros destinos brasileiros e apresenta cada um em mais de um idioma, com dicas para quem vem de fora.</p><p class="fala">“Esse é o Brasil que o gringo precisa ver.”</p></div></article>
+      <article class="ideia rv"><div class="lado"><span>Lá fora</span><b>03</b></div><div class="corpo"><h3>Brasil na mala</h3><p>Em 2027, o Vascon faz intercâmbio em quatro países da Europa. Lá, ele convida os europeus a conhecer o Brasil, em inglês, francês, alemão e italiano.</p><p class="fala">“Já pensou em passar o verão no Brasil?”</p></div></article>
+      <article class="ideia rv d1"><div class="lado"><span>Grandes momentos</span><b>04</b></div><div class="corpo"><h3>Guia do Gringo</h3><p>No Carnaval e no Réveillon, um guia rápido e bem-humorado para o turista estrangeiro aproveitar a festa, em vários idiomas.</p><p class="fala">“Carnaval for beginners!”</p></div></article>
     </div>
-    <p class="small" style="margin-top:20px">Os intercâmbios de 2027: <a href="https://mundodovascon.agbrava.com" target="_blank" rel="noopener">mundodovascon.agbrava.com</a></p>
+    <p class="obs">Os intercâmbios de 2027: <a href="https://mundodovascon.agbrava.com" target="_blank" rel="noopener">Vascon pelo mundo</a></p>
   </div>
 </section>
 
-<section class="fundo-polar" id="quiz">
-  <div class="wrap" style="text-align:center">
-    <p class="selo" style="justify-content:center">Teste rápido</p>
-    <h2 style="margin:0 auto 30px">O Vascon fala com o mundo. <span class="mark">Você acerta o idioma?</span></h2>
-    <div class="licao reveal" style="text-align:left">
-      <div class="barra"><i id="barra"></i></div>
-      <div id="quizPerg">
-        <p class="pergunta">Em que idioma o Vascon está convidando?</p>
-        <span class="frase frase-grande" id="frase"></span>
+<div class="onda" aria-hidden="true" style="background-color:var(--verde)"></div>
+<section id="quiz">
+  <div class="wrap">
+    <span class="kicker">Teste rápido</span>
+    <h2>O Vascon convida o mundo. Você acerta o idioma?</h2>
+    <div class="quiz rv">
+      <div id="jogo">
+        <div class="topo"><span id="cont">1 de 5</span><span>✈️ Visit Brasil</span></div>
+        <p class="frase" id="frase"></p>
         <div class="ops" id="ops"></div>
       </div>
-      <div class="quiz-res" id="res">
-        <p class="pergunta" id="resTit"></p>
-        <p style="color:var(--cinza);font-weight:600;margin-bottom:16px">É assim que o Brasil chega em cada canto do mundo: na língua de quem vai visitar.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn verde" href="#formatos">Ver os formatos</a><button class="btn" type="button" id="denovo">Refazer</button></div>
+      <div class="res" id="res">
+        <div class="placar" id="placar"></div>
+        <p>É assim que o Brasil chega em cada canto do mundo: na língua de quem vai visitar.</p>
+        <button class="btn" type="button" id="denovo">Jogar de novo</button>
       </div>
     </div>
   </div>
@@ -134,23 +352,23 @@
 
 <section id="formatos">
   <div class="wrap">
-    <p class="selo">Como participar</p>
-    <h2>Uma série, um grande momento <span class="mark">ou o ano inteiro.</span></h2>
-    <div class="grid g3 deslize" style="margin-top:30px">
-      <div class="card pacote reveal"><span class="tag azul">Uma série</span><h3>Fala, gringo!</h3><p>Uma temporada de entrevistas com turistas, nos idiomas deles.</p><ul><li>Episódios no Instagram e no TikTok</li><li>Versões e legendas em mais de um idioma</li><li>Relatório de resultados</li></ul></div>
-      <div class="card pacote reveal d1"><span class="tag laranja">Um grande momento</span><h3>Carnaval ou Réveillon</h3><p>O Guia do Gringo na festa mais esperada do ano.</p><ul><li>Conteúdo antes, durante e depois</li><li>Dicas práticas para o turista estrangeiro</li><li>Relatório de resultados</li></ul></div>
-      <div class="card cheio pacote reveal d2"><span class="tag">O ano inteiro · sugerido</span><h3>Vascon, a voz do Brasil em 6 idiomas</h3><p>As quatro frentes ao longo de 2027.</p><ul><li>Fala, gringo! e Brasil além do Rio</li><li>Brasil na mala, nos intercâmbios na Europa</li><li>Guia do Gringo nos grandes momentos</li><li>Presença em ações e eventos da Embratur</li></ul></div>
+    <span class="kicker">Como embarcar</span>
+    <h2>Uma série, um grande momento ou o ano inteiro.</h2>
+    <div class="bilhetes">
+      <div class="bilhete rv"><div class="info"><div class="rota">Rio <i></i> o mundo</div><h3>Fala, gringo!</h3><p>Uma temporada de entrevistas com turistas, nos idiomas deles.</p><ul><li>Episódios no Instagram e no TikTok</li><li>Legendas em mais de um idioma</li><li>Relatório de resultados</li></ul></div><div class="canhoto"><small>Formato</small><b>Uma série</b></div></div>
+      <div class="bilhete rv d1"><div class="info"><div class="rota">Carnaval <i></i> Réveillon</div><h3>Guia do Gringo</h3><p>Na festa mais esperada do ano, conteúdo para o turista estrangeiro.</p><ul><li>Antes, durante e depois</li><li>Dicas práticas</li><li>Relatório de resultados</li></ul></div><div class="canhoto"><small>Formato</small><b>Um grande momento</b></div></div>
+      <div class="bilhete destaque rv d2"><div class="info"><div class="rota">Jan <i></i> Dez · 2027</div><h3>Vascon, a voz do Brasil em 6 idiomas</h3><p>As quatro frentes ao longo do ano.</p><ul><li>Fala, gringo! e Brasil além do Rio</li><li>Brasil na mala, na Europa</li><li>Guia do Gringo</li><li>Ações e eventos da Embratur</li></ul></div><div class="canhoto"><small>Sugerido</small><b>O ano inteiro</b></div></div>
     </div>
-    <p class="small" style="margin-top:20px">Roteiros aprovados por vocês · conteúdo identificado como publicidade (CONAR) · links rastreados e relatório. Escopo e valores sob medida, na proposta depois desta conversa.</p>
+    <p class="miudo">Roteiros aprovados por vocês · conteúdo identificado como publicidade (CONAR) · links rastreados e relatório. Escopo e valores sob medida, na proposta depois desta conversa.</p>
   </div>
 </section>
 
-<section class="fundo-verde" id="contato">
-  <div class="wrap split rev">
-    <div class="foto reveal some-mobile"><img src="praia-gringo.webp" alt="Vascon conversando com turistas estrangeiros na praia" style="box-shadow:0 10px 0 var(--verde-sombra)"></div>
+<div class="onda branca" aria-hidden="true" style="background-color:var(--areia)"></div>
+<section id="contato">
+  <div class="wrap">
     <div>
-      <p class="selo">Próximos passos</p>
-      <h2>Por onde o Brasil começa a falar com o mundo?</h2>
+      <span class="kicker">Próximos passos</span>
+      <h2>Por onde o Brasil começa a <em>falar com o mundo?</em></h2>
       <ol class="passos">
         <li>Vocês escolhem: uma série, um grande momento ou o ano inteiro.</li>
         <li>A Brava manda a proposta com escopo e valores.</li>
@@ -162,30 +380,35 @@
         Mídia kit: <a href="https://vascon.agbrava.com" target="_blank" rel="noopener">vascon.agbrava.com</a>
       </div>
     </div>
+    <div class="fotos-contato rv">
+      <img src="praia-sorriso.webp" alt="Vascon entrevistando uma turista na praia">
+      <img src="praia-gringo.webp" alt="Vascon conversando com uma turista no calçadão">
+    </div>
   </div>
 </section>
+<footer><div class="wrap"><span>Agência Brava · agbrava.com</span><span>Proposta preparada para a Embratur · dezembro de 2026</span></div></footer>
 
-<footer>
-  <div class="wrap"><span>Agência Brava · agbrava.com</span><span>Proposta preparada para a Embratur · dezembro de 2026</span></div>
-</footer>
-
-<script src="site.js?v=1"></script>
 <script>
-const rodadas=[
- ['Welcome to Brazil! You’re gonna love it.','Inglês'],
- ['¡Bienvenidos a Brasil! Te va a encantar.','Espanhol'],
- ['Bienvenue au Brésil ! Tu vas adorer.','Francês'],
- ['Willkommen in Brasilien! Es wird dir gefallen.','Alemão'],
- ['Benvenuti in Brasile! Ti piacerà.','Italiano']
-];
-const todos=['Inglês','Espanhol','Francês','Alemão','Italiano'];
-let r=0,acertos=0;const ops=document.getElementById('ops'),barra=document.getElementById('barra');
-function embaralha(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
-function monta(){const [f,c]=rodadas[r];document.getElementById('frase').textContent=f;barra.style.width=(10+r*18)+'%';ops.replaceChildren();
- const opc=embaralha([c,...embaralha(todos.filter(x=>x!==c)).slice(0,2)]);
- opc.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{[...ops.children].forEach(x=>x.disabled=true);if(t===c){b.classList.add('certo');acertos++}else{b.classList.add('errado');[...ops.children].find(x=>x.textContent===c).classList.add('certo')}setTimeout(()=>{r++;r<rodadas.length?monta():fim()},700)};ops.appendChild(b)})}
-function fim(){barra.style.width='100%';document.getElementById('resTit').textContent='Você acertou '+acertos+' de '+rodadas.length+'!';document.getElementById('quizPerg').style.display='none';document.getElementById('res').classList.add('on');confete()}
-document.getElementById('denovo').onclick=()=>{r=0;acertos=0;document.getElementById('quizPerg').style.display='';document.getElementById('res').classList.remove('on');monta()};
+const nav=document.getElementById('nav'),burger=document.getElementById('burger');
+addEventListener('scroll',()=>nav.classList.toggle('sol',scrollY>30),{passive:true});
+burger.onclick=()=>{const a=nav.classList.toggle('aberto');burger.setAttribute('aria-expanded',a)};
+document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>nav.classList.remove('aberto'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// saudações girando
+const ola=['Welcome!','¡Bienvenidos!','Bienvenue !','Willkommen!','Benvenuti!','Bem-vindos!'];
+const giro=document.getElementById('giro');let gi=0,ci=ola[0].length,apagando=true;
+function tic(){const w=ola[gi];if(apagando){ci--;if(ci<=0){apagando=false;gi=(gi+1)%ola.length}}else{ci++;if(ci>=ola[gi].length){apagando=true;giro.innerHTML=ola[gi]+'<span class="cursor"></span>';return setTimeout(tic,1700)}}
+ giro.innerHTML=ola[gi].slice(0,Math.max(ci,0))+'<span class="cursor"></span>';setTimeout(tic,apagando?45:80)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(tic,1700);
+// quiz
+const rodadas=[['Welcome to Brazil! You’re gonna love it.','Inglês'],['¡Bienvenidos a Brasil! Te va a encantar.','Espanhol'],['Bienvenue au Brésil ! Tu vas adorer.','Francês'],['Willkommen in Brasilien! Es wird dir gefallen.','Alemão'],['Benvenuti in Brasile! Ti piacerà.','Italiano']];
+const todos=['Inglês','Espanhol','Francês','Alemão','Italiano'];let r=0,ac=0;const ops=document.getElementById('ops');
+const emb=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function monta(){const [f,c]=rodadas[r];document.getElementById('frase').textContent='“'+f+'”';document.getElementById('cont').textContent=(r+1)+' de '+rodadas.length;ops.replaceChildren();
+ emb([c,...emb(todos.filter(x=>x!==c)).slice(0,2)]).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{[...ops.children].forEach(x=>x.disabled=true);if(t===c){b.classList.add('certo');ac++}else{b.classList.add('errado');[...ops.children].find(x=>x.textContent===c).classList.add('certo')}setTimeout(()=>{r++;r<rodadas.length?monta():fim()},750)};ops.appendChild(b)})}
+function fim(){document.getElementById('jogo').style.display='none';document.getElementById('placar').textContent=ac+' de '+rodadas.length+(ac>=4?' 🎉':'');document.getElementById('res').classList.add('on')}
+document.getElementById('denovo').onclick=()=>{r=0;ac=0;document.getElementById('jogo').style.display='';document.getElementById('res').classList.remove('on');monta()};
 monta();
 </script>
 </body>
