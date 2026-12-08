@@ -240,7 +240,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="menu" id="menu">
       <a href="#porque">Por que o Vascon</a>
       <a href="#ideias">As ideias</a>
-      <a href="#quiz">Teste</a>
       <a href="#formatos">Formatos</a>
       <a class="btn" href="#contato">Bora conversar</a>
     </div>
@@ -330,25 +329,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
-<div class="onda" aria-hidden="true" style="background-color:var(--verde)"></div>
-<section id="quiz">
-  <div class="wrap">
-    <span class="kicker">Teste rápido</span>
-    <h2>O Vascon convida o mundo. Você acerta o idioma?</h2>
-    <div class="quiz rv">
-      <div id="jogo">
-        <div class="topo"><span id="cont">1 de 5</span><span>✈️ Visit Brasil</span></div>
-        <p class="frase" id="frase"></p>
-        <div class="ops" id="ops"></div>
-      </div>
-      <div class="res" id="res">
-        <div class="placar" id="placar"></div>
-        <p>É assim que o Brasil chega em cada canto do mundo: na língua de quem vai visitar.</p>
-        <button class="btn" type="button" id="denovo">Jogar de novo</button>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="onda" aria-hidden="true" style="background-color:var(--areia)"></div>
 
 <section id="formatos">
   <div class="wrap">
@@ -401,15 +382,6 @@ const giro=document.getElementById('giro');let gi=0,ci=ola[0].length,apagando=tr
 function tic(){const w=ola[gi];if(apagando){ci--;if(ci<=0){apagando=false;gi=(gi+1)%ola.length}}else{ci++;if(ci>=ola[gi].length){apagando=true;giro.innerHTML=ola[gi]+'<span class="cursor"></span>';return setTimeout(tic,1700)}}
  giro.innerHTML=ola[gi].slice(0,Math.max(ci,0))+'<span class="cursor"></span>';setTimeout(tic,apagando?45:80)}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(tic,1700);
-// quiz
-const rodadas=[['Welcome to Brazil! You’re gonna love it.','Inglês'],['¡Bienvenidos a Brasil! Te va a encantar.','Espanhol'],['Bienvenue au Brésil ! Tu vas adorer.','Francês'],['Willkommen in Brasilien! Es wird dir gefallen.','Alemão'],['Benvenuti in Brasile! Ti piacerà.','Italiano']];
-const todos=['Inglês','Espanhol','Francês','Alemão','Italiano'];let r=0,ac=0;const ops=document.getElementById('ops');
-const emb=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-function monta(){const [f,c]=rodadas[r];document.getElementById('frase').textContent='“'+f+'”';document.getElementById('cont').textContent=(r+1)+' de '+rodadas.length;ops.replaceChildren();
- emb([c,...emb(todos.filter(x=>x!==c)).slice(0,2)]).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{[...ops.children].forEach(x=>x.disabled=true);if(t===c){b.classList.add('certo');ac++}else{b.classList.add('errado');[...ops.children].find(x=>x.textContent===c).classList.add('certo')}setTimeout(()=>{r++;r<rodadas.length?monta():fim()},750)};ops.appendChild(b)})}
-function fim(){document.getElementById('jogo').style.display='none';document.getElementById('placar').textContent=ac+' de '+rodadas.length+(ac>=4?' 🎉':'');document.getElementById('res').classList.add('on')}
-document.getElementById('denovo').onclick=()=>{r=0;ac=0;document.getElementById('jogo').style.display='';document.getElementById('res').classList.remove('on');monta()};
-monta();
 </script>
 </body>
 </html>
