@@ -252,6 +252,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .vt-duas .vt-card strong{font-size:13px}
 #emacao .vt-perfis{margin-top:20px}
 @media(max-width:800px){.vt-duas{grid-template-columns:1fr;gap:0}.vt-duas .vt-grid{grid-template-columns:repeat(3,44%);overflow-x:auto;scroll-snap-type:x mandatory}.vt-duas .vt-img{max-height:none}}
+.hero{padding:96px 0 36px!important;min-height:auto}
+@media(min-width:901px){.hero{min-height:calc(100vh - 40px);display:flex;align-items:center;justify-content:center}}
+.hero h1{font-size:clamp(44px,min(6.2vw,9.5vh),96px)!important;line-height:.98}
+.hero .lead{margin:16px 0 22px!important;max-width:540px}
+.numeros{margin-top:24px!important}.numeros b{font-size:32px!important}
+.foto-hero{width:min(360px,100%,52vh)!important}
+.blob{aspect-ratio:4/5}
+@media(max-width:900px){.hero{padding:88px 0 28px!important}.foto-hero{width:min(240px,64vw)!important}}
 </style>
 </head>
 <body>
