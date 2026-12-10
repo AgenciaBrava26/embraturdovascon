@@ -286,6 +286,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .opcoes p{font-size:13.5px!important;line-height:1.35}
 @media(max-width:900px){.opcoes{grid-template-columns:1fr}.ideia.principal{grid-template-columns:1fr!important}.ideia.principal .lado{flex-direction:row;align-items:center}}
 #frentes .ideias .ideia:nth-child(1) .lado{background:var(--coral)}#frentes .ideias .ideia:nth-child(2) .lado{background:var(--azul)}
+#quem{padding:64px 0!important}
+#quem .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+#quem h2{font-size:clamp(30px,3.6vw,48px)!important;margin-bottom:12px}
+#quem h2 em{font-style:normal;color:var(--verde)}
+#quem .lead{font-size:17px;margin-bottom:12px}
+.quem-foto{position:relative}
+.quem-foto img{width:100%;aspect-ratio:4/5;max-height:62vh;object-fit:cover;border-radius:26px;border:3px solid var(--tinta);box-shadow:10px 10px 0 var(--amarelo)}
+.quem-foto .nota-mao{position:absolute;top:auto;bottom:-18px;right:-6px;background:var(--areia);padding:2px 12px;border-radius:10px;transform:rotate(-4deg)}
+.idiomas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.idiomas span{border:2px solid var(--tinta);border-radius:99px;padding:5px 14px;font-weight:700;font-size:14px;background:#fff}
+@media(max-width:900px){#quem .wrap{grid-template-columns:1fr;gap:28px}.quem-foto{max-width:300px}}
 </style>
 </head>
 <body>
@@ -295,6 +306,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <a class="logo" href="#topo"><span class="bola"></span>Vascon × Embratur</a>
     <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
     <div class="menu" id="menu">
+      <a href="#quem">Quem é</a>
       <a href="#ideia">Como funciona</a>
       <a href="#emacao">Em ação</a>
       <a href="#frentes">As frentes</a>
@@ -338,6 +350,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <span>Ask me</span><span>Pregúntame</span><span>Demandez-moi</span><span>Frag mich</span><span>Chiedimi</span><span>Visit Brasil</span>
   </div>
 </div>
+
+<section id="quem">
+  <div class="wrap">
+    <div class="quem-foto rv"><img src="praia-sorriso.webp" alt="Vascon entrevistando uma turista na praia"><span class="nota-mao">o poliglota do Rio</span></div>
+    <div>
+      <span class="kicker">Quem é o Vascon</span>
+      <h2>Das areias do Rio <em>para o mundo.</em></h2>
+      <p class="lead">O Vascon começou vendendo doces nas praias do Rio. Para vender para os gringos, aprendeu idiomas sozinho, na conversa. Os vídeos puxando papo com turistas viralizaram, e ele virou o poliglota do Rio.</p>
+      <p class="lead">Hoje ele entrevista turistas e creators estrangeiros que vêm ao Brasil, estuda antropologia e leva a cultura de cada lugar para a conversa. Já apareceu em programas da Globo, como o Caldeirão, da Record e da TV Cultura.</p>
+      <div class="idiomas"><span>Português</span><span>English</span><span>Español</span><span>Français</span><span>Deutsch</span><span>Italiano</span></div>
+    </div>
+  </div>
+</section>
 
 <section id="ideia">
   <div class="wrap">
@@ -413,7 +438,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       </div>
     </div>
     <div class="fotos-contato rv">
-      <img src="praia-sorriso.webp" alt="Vascon entrevistando uma turista na praia">
+      <img src="praia-orla.webp" alt="Vascon na orla do Rio">
       <img src="praia-gringo.webp" alt="Vascon conversando com uma turista no calçadão">
     </div>
   </div>
