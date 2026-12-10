@@ -277,7 +277,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .bilhete ul{flex-direction:column;gap:4px!important}
 .bilhete:before,.bilhete:after{display:none}
 .miudo{margin-top:16px}
-}</style>
+}.ideia.principal{grid-template-columns:120px 1fr!important;margin-top:22px}
+.ideia.principal .lado{background:var(--verde)}
+.opcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.opcoes div{border:2px solid var(--tinta);border-radius:16px;padding:12px 14px;background:var(--areia)}
+.opcoes small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.opcoes b{display:block;font-family:var(--h);font-size:19px;font-weight:800;margin:2px 0 4px}
+.opcoes p{font-size:13.5px!important;line-height:1.35}
+@media(max-width:900px){.opcoes{grid-template-columns:1fr}.ideia.principal{grid-template-columns:1fr!important}.ideia.principal .lado{flex-direction:row;align-items:center}}
+#frentes .ideias .ideia:nth-child(1) .lado{background:var(--coral)}#frentes .ideias .ideia:nth-child(2) .lado{background:var(--azul)}
+</style>
 </head>
 <body>
 
@@ -299,8 +308,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="wrap">
     <div>
       <div class="colab"><b>Vascon</b><span>×</span><b class="az">Embratur</b></div>
-      <h1>Quer saber do Brasil? <span class="giro" id="giro" aria-label="Pergunte em vários idiomas">Ask me!</span></h1>
-      <p class="lead">O Vascon recebe o mundo na língua de cada um: no estande do Brasil nas feiras da Europa, nas press trips e na Copa do Mundo Feminina 2027.</p>
+      <h1>O Brasil em 6 idiomas. <span class="giro" id="giro" aria-label="Pergunte em vários idiomas">Ask me!</span></h1>
+      <p class="lead">Conteúdo em seis idiomas para os canais do Visit Brasil, feito por quem recebe o mundo na língua de cada um. Nas feiras da Europa, onde ele já vai estar em 2027.</p>
       <div class="ctas">
         <a class="btn" href="#frentes">Ver as frentes →</a>
         <a class="btn claro" href="#ideia">Como funciona</a>
@@ -332,12 +341,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <section id="ideia">
   <div class="wrap">
-    <span class="kicker">Como funciona</span>
-    <h2>O alcance vem de quem ele encontra lá fora, <em>não de quem já o segue.</em></h2>
+    <span class="kicker">O que a Embratur recebe</span>
+    <h2>O valor não está na base dele. Está <em>na língua de cada visitante.</em></h2>
     <div class="postais">
-      <div class="postal rv"><span class="selo v">🗣️</span><h3>Anfitrião do estande</h3><p>“Quer saber do Brasil? Me pergunte.” Ele recebe visitantes e o trade no idioma de cada um.</p></div>
-      <div class="postal rv d1"><span class="selo a">🌎</span><h3>Em collab com o Visit Brasil</h3><p>Os conteúdos da feira saem no idioma do país, com o @visitbrasil, que fala com o público de fora.</p></div>
-      <div class="postal rv d2"><span class="selo z">🇧🇷</span><h3>O Brasil inteiro</h3><p>Destinos de todas as regiões, com o material da Embratur. O Rio é a porta de entrada, não o assunto todo.</p></div>
+      <div class="postal rv"><span class="selo v">🎬</span><h3>Conteúdo para o Visit Brasil</h3><p>Reels e stories em inglês, espanhol, francês, alemão e italiano, publicados em collab com o @visitbrasil.</p></div>
+      <div class="postal rv d1"><span class="selo a">🗣️</span><h3>Anfitrião do estande</h3><p>“Quer saber do Brasil? Me pergunte.” Ele recebe visitantes e o trade no idioma de cada um.</p></div>
+      <div class="postal rv d2"><span class="selo z">🇧🇷</span><h3>O Brasil inteiro</h3><p>Ele apresenta os destinos dos estados que estão no estande, não só o Rio.</p></div>
       <div class="postal rv d3"><span class="selo m">✈️</span><h3>Ele já vai estar lá</h3><p>Em 2027, o Vascon faz intercâmbio em quatro países da Europa. A feira entra no roteiro dele.</p></div>
     </div>
     <p class="obs">Já fizemos juntos: <a href="https://www.instagram.com/vascon_on/reel/DRrnbehDkaM/" target="_blank" rel="noopener">o reel do recorde de turistas, nov/2025 ↗</a></p>
@@ -348,14 +357,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <section id="frentes">
   <div class="wrap">
     <span class="kicker">Onde ele entra em 2027</span>
-    <h2>Quatro portas para o Brasil falar com o mundo.</h2>
+    <h2>As feiras na frente. Duas portas a mais.</h2>
+    <article class="ideia principal rv"><div class="lado"><span>Principal</span><b>01</b></div><div class="corpo"><h3>Feiras na Europa, no estande do Brasil</h3>
+      <div class="opcoes">
+        <div><small>Opção A · fevereiro</small><b>BTL Lisboa</b><p>Portugal é o 1º mercado emissor da Europa para o Brasil e o 2º país do público dele: 2,1% no Instagram e 2,5% no TikTok.</p></div>
+        <div><small>Opção B · março</small><b>ITB Berlim</b><p>A maior feira de turismo do mundo, de 16 a 18 de março, durante a temporada dele na Alemanha.</p></div>
+        <div><small>Opção C · set a nov</small><b>Paris, Itália e Londres</b><p>Três feiras em sequência, acompanhando os países do intercâmbio.</p></div>
+      </div></div></article>
     <div class="ideias">
-      <article class="ideia rv"><div class="lado"><span>Feiras</span><b>01</b></div><div class="corpo"><h3>No estande do Brasil, na Europa</h3><p><b>Opção A:</b> ITB Berlim, 16 a 18 de março. <b>Opção B:</b> Paris, Itália e Londres, de setembro a novembro, junto com o intercâmbio.</p><p class="fala">“Quer saber do Brasil? Me pergunte.”</p></div></article>
-      <article class="ideia rv d1"><div class="lado"><span>Copa</span><b>02</b></div><div class="corpo"><h3>Copa do Mundo Feminina 2027</h3><p>De 24/06 a 25/07, o mundo vem até o Brasil. O Vascon recebe as torcidas estrangeiras na língua delas, para elas ficarem além do jogo.</p><p class="fala">“Welcome to Brazil! De onde vocês vieram?”</p></div></article>
-      <article class="ideia rv"><div class="lado"><span>Press trips</span><b>03</b></div><div class="corpo"><h3>Anfitrião de quem vem de fora</h3><p>Ele recebe influenciadores e jornalistas estrangeiros das press trips. O conteúdo em collab chega direto à base deles, lá fora.</p><p class="fala">“Bora, que eu te mostro o Brasil.”</p></div></article>
-      <article class="ideia rv d1"><div class="lado"><span>Portugal</span><b>04</b></div><div class="corpo"><h3>A ponte com Portugal</h3><p>Portugal é o 1º mercado emissor da Europa para o Brasil e o 2º país do público dele: 2,1% no Instagram e 2,5% no TikTok.</p><p class="fala">“Bora trocar Lisboa pelo Rio?”</p></div></article>
+      <article class="ideia rv"><div class="lado"><span>Copa</span><b>02</b></div><div class="corpo"><h3>Brasil Além do Jogo</h3><p>Na Copa do Mundo Feminina 2027 (24/06 a 25/07), ele convida as torcidas estrangeiras, na língua delas, a ficar mais e conhecer outros destinos.</p></div></article>
+      <article class="ideia rv d1"><div class="lado"><span>Press trips</span><b>03</b></div><div class="corpo"><h3>Anfitrião de quem vem de fora</h3><p>Ele recebe influenciadores e jornalistas estrangeiros. O conteúdo em collab chega direto à base deles, lá fora.</p></div></article>
     </div>
-    <p class="obs">Datas de 2027 a confirmar com o calendário da Embratur. Conteúdos em collab com o @visitbrasil, falando do Brasil inteiro.</p>
+    <p class="obs">Datas de 2027 a confirmar com o calendário da Embratur.</p>
   </div>
 </section>
 
@@ -372,11 +385,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <section id="formatos">
   <div class="wrap">
     <span class="kicker">Como embarcar</span>
-    <h2>Uma porta, duas portas ou o ano inteiro.</h2>
+    <h2>Uma feira, o circuito ou o ano inteiro.</h2>
     <div class="bilhetes">
-      <div class="bilhete rv"><div class="info"><div class="rota">Rio <i></i> 1 frente</div><h3>Uma porta</h3><p>Vocês escolhem uma das quatro frentes.</p><ul><li>Presença do Vascon na ação</li><li>Reels em collab com o Visit Brasil</li><li>Stories ao vivo</li></ul></div><div class="canhoto"><small>Formato</small><b>1 frente</b></div></div>
-      <div class="bilhete rv d1"><div class="info"><div class="rota">Rio <i></i> 2 frentes</div><h3>Duas portas</h3><p>Por exemplo, feiras na Europa e a Copa no Brasil.</p><ul><li>Presença nas duas ações</li><li>Reels em collab em cada frente</li><li>Stories ao vivo</li></ul></div><div class="canhoto"><small>Formato</small><b>2 frentes</b></div></div>
-      <div class="bilhete destaque rv d2"><div class="info"><div class="rota">Jan <i></i> Dez · 2027</div><h3>Ano do Brasil no mundo</h3><p>As quatro frentes ao longo de 2027.</p><ul><li>Feiras, Copa, press trips e Portugal</li><li>Reels em collab em cada frente</li><li>Stories ao vivo e relatório</li></ul></div><div class="canhoto"><small>Sugerido</small><b>2027</b></div></div>
+      <div class="bilhete rv"><div class="info"><div class="rota">Europa <i></i> 1 feira</div><h3>Uma feira</h3><p>Lisboa ou Berlim.</p><ul><li>Até 3 dias no estande</li><li>Reels em collab com o Visit Brasil</li><li>Stories ao vivo da feira</li></ul></div><div class="canhoto"><small>Formato</small><b>1 feira</b></div></div>
+      <div class="bilhete rv d1"><div class="info"><div class="rota">Set <i></i> Nov</div><h3>Circuito Europa</h3><p>Paris, Itália e Londres.</p><ul><li>Presença nas três feiras</li><li>Reels por país, no idioma local</li><li>Stories ao vivo e relatório</li></ul></div><div class="canhoto"><small>Formato</small><b>Circuito</b></div></div>
+      <div class="bilhete destaque rv d2"><div class="info"><div class="rota">Jan <i></i> Dez · 2027</div><h3>O Brasil em 6 idiomas</h3><p>Feiras, Copa e press trips.</p><ul><li>As feiras do roteiro</li><li>Brasil Além do Jogo, na Copa</li><li>Anfitrião das press trips</li></ul></div><div class="canhoto"><small>Sugerido</small><b>2027</b></div></div>
     </div>
     <p class="miudo">Roteiros aprovados por vocês · conteúdo identificado como publicidade (CONAR) · relatório ao final. Escopo e valores na proposta depois desta conversa.</p>
   </div>
@@ -387,9 +400,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="wrap">
     <div>
       <span class="kicker">Próximos passos</span>
-      <h2>Por qual porta o Vascon <em>recebe o mundo?</em></h2>
+      <h2>Em qual feira o Brasil <em>fala a língua do visitante?</em></h2>
       <ol class="passos">
-        <li>Vocês escolhem as frentes que fazem sentido.</li>
+        <li>Vocês escolhem a feira, o circuito ou o ano.</li>
         <li>Cruzamos com o calendário da Embratur em 2027.</li>
         <li>A Brava manda o escopo e os valores.</li>
       </ol>
